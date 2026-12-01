@@ -4,11 +4,26 @@ Trabalho Prático Final da disciplina de Programação Paralela e Distribuída (
 
 Aluno: Henrique José Giacomel Neto — RA 108112
 
-## Problema
+## Tecnologias utilizadas
+
+- **Java** (JDK padrão, sem dependências externas)
+- Concorrência nativa da JVM: `java.lang.Thread`, `java.util.concurrent.CyclicBarrier`, `java.util.concurrent.atomic.AtomicLong` e `PriorityQueue` (*k-way merge*)
+
+## Problema e objetivo
 
 Algoritmos de ordenação sequenciais como o bubble sort têm complexidade O(n²) e escalam mal para conjuntos grandes de dados. Este trabalho aplica conceitos de programação concorrente para dividir o trabalho de ordenação entre múltiplas threads e coordená-las com mecanismos de sincronização corretos, medindo o ganho real de desempenho contra a versão sequencial.
 
 São implementados dois algoritmos distintos, ambos paralelizados e executando **ao mesmo tempo** sobre cópias independentes do mesmo array de entrada.
+
+## Organização do projeto
+
+```text
+ppd-ordenacao-paralela/
+├── Main.java                 # Orquestração simultânea, medição de tempo, validação e speedup
+├── ParallelBubbleSort.java   # Bubble Sort particionado por blocos + k-way merge
+├── ParallelOddEvenSort.java  # Odd-Even Transposition Sort sincronizado com CyclicBarrier
+└── SequentialBubbleSort.java # Referência sequencial para cálculo de speedup
+```
 
 ## Abordagem
 
